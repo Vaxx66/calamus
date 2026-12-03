@@ -70,49 +70,46 @@
 
 \title{Statistical models as natural transformations:\\
 meaningfulness, coherence and priors as states in Markov categories}
-\author{Francesco Vaccarino\footnote{francesco.vaccarino@polito.it}\\
+\author{Francesco Vaccarino\footnote{francesco.vaccarino@polito.it; ORCID 0000-0002-0610-9168.}\\
 \small Dipartimento di Scienze Matematiche ``G.\ L.\ Lagrange'', Politecnico di Torino}
-\date{October 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-We show that a statistical model in the sense of McCullagh, in the form given
-by Br\o ns, is a natural transformation between two functors from the category
-of designs to the Kleisli category $\Stoch$ of the Giry monad, provided that
-its components are measurable in the parameter. The condition is empty for
-finite models. A design-indexed quantity is
-a family of morphisms of $\Stoch$ defined on the parameter objects, called
-meaningful if it is natural. We prove that Tjur's criterion, imposed on
+A statistical model in the sense of McCullagh and Br\o ns is a natural
+transformation between two functors from the category
+of designs to the Kleisli category $\Stoch$ of the Giry monad, provided
+its components are measurable in the parameter. A design-indexed quantity is
+a family of morphisms of $\Stoch$ on the parameter objects,
+meaningful if natural. Tjur's criterion, imposed on
 parameter functions indexed by finite samples with multiplicities, forces the
 indexing by the support and then coincides with naturality over the
-insertions. For finite designs we show that a quantity
-can be corrected to a natural one within a given class of corrections if and
-only if a class vanishes in the first cohomology group of a Baues--Wirsching
-complex relative to that class, while its image in the absolute group is
-always zero. In the one-way layout the marginal dispersion is not meaningful,
-and the within-group dispersion is its unique correction which leaves the
-merged design unchanged. A prior is a family of states on the parameter
-objects, called coherent over a class of design morphisms if it is natural
-over that class. We show that coherence at a merge confines the prior
-to the image of the corresponding parameter map, that coherence over the
-insertions is Kolmogorov consistency, and that coherence over the injections
-adds the exchangeability assumed by the categorical de~Finetti theorem. In the
-finite one-way scheme the coherent priors form polytopes of known dimension. The analogue of Jeffreys' general rule is not coherent, while the
-analogue of his rule for location--scale families is. Finally we show that
-ridge regression is the Bayesian inversion of the Gaussian linear model with
-respect to a Gaussian prior, which is coherent over the insertions and never
+insertions. For finite designs, a quantity
+can be corrected to a natural one within a class of corrections exactly when
+a class vanishes in the first cohomology group of a Baues--Wirsching
+complex relative to that class, while its image in the absolute group
+always vanishes. In the one-way layout the marginal dispersion is not
+meaningful, and the within-group dispersion is its unique correction leaving
+the merged design unchanged. A prior is a family of states on the parameter
+objects, coherent over a class of design morphisms if natural
+over it. Coherence at a merge confines the prior
+to the image of the parameter map, coherence over the
+insertions is Kolmogorov consistency, and coherence over the injections
+adds the exchangeability of the categorical de~Finetti theorem. The
+analogue of Jeffreys' general rule is not coherent, while that of his rule
+for location--scale families is. Ridge regression is the Bayesian inversion
+of the Gaussian linear model with
+respect to a Gaussian prior, coherent over the insertions and never
 over the injections.
 \end{abstract}
 
 \medskip
 \noindent\emph{MSC 2020:} 62A01 (primary); 62F15, 18M05, 60A05, 18G90 (secondary).\\
-\emph{Keywords:} statistical model; Markov category; Giry monad; natural
-transformation; meaningfulness; design category; Baues--Wirsching cohomology;
-Bayesian inversion; coherence; exchangeability; Jeffreys prior; ridge
-regression.
+\emph{Keywords:} statistical model; Markov category; meaningfulness;
+Baues--Wirsching cohomology; coherent prior; ridge regression.
 
 
 \setcounter{tocdepth}{2}
@@ -359,7 +356,10 @@ does~\cite[Problem~11.9]{fritz_synthetic_2020}. Theorem~\ref{thm:main} says
 that a statistical model is a morphism of
 $\mathrm{Fun}(\catV\times\catD^{\op},\Stoch)$ (Remark~\ref{rem:meas-hyp}), so
 that the naturality of McCullagh and Br\o ns is the membership in a hom-set of
-this category. What is specific to statistics is the indexing by the designs,
+this category. That the models of McCullagh should fit into a category of
+this kind is suggested by
+Fritz~\cite[Def.~14.1, footnote~29]{fritz_synthetic_2020}, who leaves the
+details open. What is specific to statistics is the indexing by the designs,
 with the parameter functor as domain, and the questions it raises for the
 quantities and the priors of Sections~\ref{sec:meaningful}
 and~\ref{sec:bayes}: Fritz's synthetic theorems on
@@ -404,7 +404,9 @@ hypotheses, with the arrows of $\Stoch$ whose domain is a copower of the
 monoidal unit (Proposition~\ref{wprop:copower}), and we show that it is a
 coreflective subcategory of its measurable analogue
 (Proposition~\ref{prop:coreflection}). The rest of the paper does not depend
-on the appendix.
+on the appendix. The companion paper~\cite{vaccarino_monads_2026} carries
+these constructions from the Giry monad to an arbitrary monad, and in
+particular to the monads of distributions with values in a semiring.
 \section{The McCullagh--Br\o ns framework}\label{sec:mcb}
 
 We recall the definition of a statistical model given by McCullagh
@@ -2192,7 +2194,7 @@ finite computation with matrices once $M$, $S$ and $g$ are fixed.
 The computations are carried out by two scripts, in exact arithmetic over
 $\mathbb{Q}$.\footnote{Scripts and committed outputs are available at
 \url{https://github.com/Vaxx66/calamus}, in the release tagged
-\texttt{v36}, which also contains the version of this manuscript to which
+\texttt{v37}, which also contains the version of this manuscript to which
 the numbers quoted below refer; a fresh run reproduces the committed outputs
 byte for byte. The repository describes the outputs of the scripts in
 detail.} Given one of the two categories, the finite sets $M$ and $S$ and the
@@ -2707,15 +2709,20 @@ target design $d'$. Thus the prior predictives, indexed by the designs of
 $\catD_{u}$, form a natural transformation $\Delta_{I} \Rightarrow \mathbf{R}$
 over the morphisms $(\id_{u},\psi)$ with $\psi$ in $\cat{Q}$, and we say
 that $m$ is \emph{natural over} $\cat{Q}$.
-\item Suppose that, for each design $d$ over $\omega$, the map
+\item Suppose that, for every $\omega$, the maps
 $\alpha \mapsto \mathbf P_{\omega}\circ\alpha$ from the states on
-$\Theta_\Meas(\omega)$ to the states on $\mathbf{R}(\omega)$ is injective on
+$\Theta_\Meas(\omega)$ to the states on $\mathbf{R}(\omega)$, one for each
+design $d$ over $\omega$, are jointly injective on
 a class $\cat{S}_{\omega}$ of states which contains $\pi_{\omega}$ and
 satisfies $\Theta_\Meas(\psi)_{*}\cat{S}_{\omega'} \subseteq \cat{S}_{\omega}$
-for every $\psi \colon \omega \to \omega'$ in $\cat{Q}$, for example on all
-the states, i.e.\ when the model is identifiable in mixtures. If $m$ is
+for every $\psi \colon \omega \to \omega'$ in $\cat{Q}$, i.e.\ that two states
+of $\cat{S}_{\omega}$ with the same image at every design over $\omega$ are
+equal. This holds, for example, when one of the maps is injective on all
+the states, i.e.\ when the model is identifiable in mixtures at one design.
+If $m$ is
 natural over $\cat{Q}$ then $\pi$ is $\cat{Q}$-coherent. In $\FinStoch$ the
-injectivity on all the states means that the rows of the stochastic matrix
+injectivity of one map on all the states means that the rows of the
+stochastic matrix
 $\mathbf P_{\omega}$, indexed by $\Theta(\omega)$, are linearly independent.
 \end{enumerate}
 \end{proposition}
@@ -2744,8 +2751,9 @@ the form~\eqref{eq:natfibre} we have
 
 (4) The same chain of equalities gives
 $\mathbf P_{\omega}\circ\bigl(\Theta_\Meas(\psi)_{*}\pi_{\omega'}\bigr) =
-\mathbf P_{\omega}\circ\pi_{\omega}$. Both states belong to
-$\cat{S}_{\omega}$, and the result follows by the injectivity hypothesis. For
+\mathbf P_{\omega}\circ\pi_{\omega}$ at every design over $\omega$. Both
+states belong to $\cat{S}_{\omega}$, and they are equal by the joint
+injectivity. For
 the statement on $\FinStoch$, write the states as row vectors, so that
 $\mathbf P_{\omega}\circ\alpha = \alpha\mathbf P_{\omega}$. If
 $v\mathbf P_{\omega} = 0$ then
@@ -2963,7 +2971,14 @@ Definition~\ref{def:prior} exist at every $\omega$, and whether they form a
 natural transformation is the question of whether the diagram category of
 Remark~\ref{rem:meas-hyp} has Bayesian inversions, a form of the open problem
 of Fritz on conditionals in diagram
-categories~\cite[Problem~11.9]{fritz_synthetic_2020}. A
+categories~\cite[Problem~11.9]{fritz_synthetic_2020}. The companion
+paper~\cite[Prop.~7.4 and Section~9]{vaccarino_monads_2026} answers this
+question for the priors of Definition~\ref{def:prior}. If $\pi$ is
+$\cat{Q}$-coherent then the inversions are natural over $\cat{Q}$, up to
+almost sure equality with respect to the prior predictives, and a prior whose
+predictives and inversions are natural over $\cat{Q}$ is $\cat{Q}$-coherent.
+The argument is synthetic and needs the priors to be states, so that the
+question stays open for the improper priors. For the conjecture above, a
 stronger statement is not possible, for two reasons. First, Dawid, Stone and
 Zidek prove that the paradoxes cannot arise from proper
 priors~\cite[p.~189 and p.~194, eqs.~(1.20)--(1.23)]{dawid_stone_zidek_1973},
@@ -3167,15 +3182,6 @@ or a collapsing of covariate directions. Then $\psi^{*}$ has a proper image,
 and by Proposition~\ref{prop:coherence}(1) coherence at $\psi$ would confine
 $\pi^{\tau}_{\omega}$ to a proper subspace, which is not possible for a
 nondegenerate Gaussian.
-\item Suppose that $X$ has full column rank. Then
-$\alpha \mapsto \mathbf P_{d}\circ(\alpha\otimes\delta_{\sigma_{0}^{2}})$ is
-injective on the states $\alpha$ of $\omega^{*}$, i.e.\ the hypothesis of
-Proposition~\ref{prop:coherence}(4) holds at $d$ on the class of the states
-supported on $\omega^{*}\times\{\sigma_{0}^{2}\}$, which contains the ridge
-priors and is preserved by the maps $\Theta(\psi)_{*}$. Hence, among the
-priors with variance fixed at $\sigma_{0}^{2}$, the naturality of the prior
-predictives over $\catO_{\mathrm{red}}$ is equivalent to the coherence of the
-prior.
 \end{enumerate}
 \end{proposition}
 
@@ -3195,17 +3201,6 @@ equal to $\Norm(0,\tau^{2}I)$ if and only if $A^{\!\top}A = I$.
 
 (3) It follows from Proposition~\ref{prop:coherence}(1) applied to
 $\operatorname{im}\psi^{*} = (\ker\psi)^{0}$, the annihilator of $\ker\psi$.
-
-(4) Under $\alpha\otimes\delta_{\sigma_{0}^{2}}$ the prior predictive is the
-location mixture
-$\int \Norm_{n}(X\beta,\sigma_{0}^{2}I)\,\alpha(\mathrm{d}\beta)$, whose
-characteristic function is
-$t \mapsto e^{-\sigma_{0}^{2}|t|^{2}/2}\,\widehat{X_{*}\alpha}(t)$. It
-determines $X_{*}\alpha$, hence $\alpha$, because $X$ is injective. The
-restriction to this class cannot be dropped. For $n = p$ the states
-$\Norm(0,c(X^{\!\top}X)^{-1})\otimes\delta_{\sigma_{0}^{2}-c}$, with
-$0 < c < \sigma_{0}^{2}$, and $\delta_{0}\otimes\delta_{\sigma_{0}^{2}}$ have
-the same prior predictive $\Norm(0,\sigma_{0}^{2}I)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main-priors}]
@@ -3219,9 +3214,9 @@ The ridge prior carries a choice of geometry on the covariates, and by
 Proposition~\ref{prop:ridgecoherence}(2) this choice is not preserved by the
 recodings. Thus, in terms of the classes of Section~\ref{sec:meaningful}, the
 prior is coherent over the class of Tjur and not over the class of McCullagh.
-This is the categorical form of two standard facts. The first one is the
-instruction to apply ridge regression to standardised covariates, which is
-already present in the original paper, where the model is formulated so that
+This is the categorical form of two standard facts. The first one is that
+ridge regression is applied to standardised covariates, as in the original
+paper, where the model is formulated so that
 $X^{\!\top}X$ is in correlation form, and ill-conditioning is measured by its
 distance from the identity in that
 form~\cite[pp.~55--56]{hoerl_ridge_1970}. The second one is that
@@ -3571,7 +3566,27 @@ counit is computed pointwise and discreteness is invariant under the
 isomorphisms of $\Meas$.
 \end{proof}
 
+\section*{Declarations}
+
+\noindent\textbf{Funding.} The author received no funding for this work.
+
+\noindent\textbf{Competing interests.} The author declares no competing
+interests, financial or non-financial.
+
+\noindent\textbf{Data availability.} No datasets were generated or analysed.
+The scripts which carry out the computations of Sections~\ref{sec:hochschild}
+and~\ref{sec:bayes} are available, with their output, at
+\url{https://github.com/Vaxx66/calamus}, release \texttt{v37}.
+
+\noindent\textbf{Use of AI tools.} In preparing this article the author used
+the large language model Claude Fable (Anthropic) to draft and revise parts
+of the text, to check the proofs and the citations against their sources, and
+to write the Python scripts which carry out, in exact arithmetic, the
+computations of Sections~\ref{sec:hochschild} and~\ref{sec:bayes}. The author
+verified every statement, proof and reference, and is solely responsible for
+the content.
+
 \bibliographystyle{plain}
-\bibliography{calamus_arkiv_draft_light_v04}
+\bibliography{calamus_arkiv_draft_light_v05}
 
 \end{document}
